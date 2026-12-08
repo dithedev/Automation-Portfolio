@@ -3,7 +3,7 @@
 > Seven demo business cases showcasing practical automation development with n8n, Python, APIs, databases, and LLMs.
 
 ![Portfolio](https://img.shields.io/badge/portfolio-Automation%20%26%20AI-2563EB?style=flat-square)
-![Projects](https://img.shields.io/badge/projects-3%20%2F%207-F59E0B?style=flat-square)
+![Projects](https://img.shields.io/badge/projects-4%20%2F%207-F59E0B?style=flat-square)
 ![Status](https://img.shields.io/badge/status-in%20development-8B5CF6?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square)
 
@@ -37,7 +37,7 @@ Each project is organized in its own directory with a dedicated `README.md`, doc
 | 01 | [Invoice Processing & Review Workflow](01-invoice-processing-workflow/) | n8n + AI | Receives PDF invoices, extracts structured data with AI, validates results, prevents duplicates, and routes uncertain documents for human review. | Available |
 | 02 | [AI Lead Intake & CRM Routing](02-ai-lead-routing-workflow/) | n8n + AI | Receives leads through a webhook, classifies and scores them, creates CRM records, and routes follow-up actions. | Available |
 | 03 | [Automated News Intelligence Pipeline](03-automated-news-intelligence-pipeline/) | Python | Collects RSS sources, removes duplicates, stores articles in PostgreSQL, and delivers topic-based Telegram digests. | Available |
-| 04 | `knowledge-base-rag-api` | Python + AI | Ingests a knowledge base, creates embeddings, retrieves relevant context, returns cited answers, and evaluates retrieval quality. | Coming soon |
+| 04 | [Knowledge Base RAG API](04-knowledge-base-rag-api/) | Python + AI | Ingests a knowledge base, creates embeddings, retrieves relevant context, returns cited answers, and evaluates retrieval quality. | Available |
 | 05 | `customer-support-order-routing` | n8n + mock API + AI | Classifies support requests, retrieves order data through an API, and chooses between an automated response and human escalation. | Coming soon |
 | 06 | `content-processing-api` | Python + AI + web UI | Extracts content from URLs, produces structured AI output, exposes an API and web interface, and persists processing results. | Coming soon |
 | 07 | `customer-data-sync` | n8n, no AI | Synchronizes customer data, reconciles records, handles conflicts, and prevents duplicate operations through idempotent processing. | Coming soon |

@@ -1,0 +1,83 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "knowledge-base-rag-api"
+version = "0.1.0"
+description = "Evidence-grounded RAG API for a versioned knowledge base (English-first; other languages best effort)."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "alembic>=1.20.0",
+    "fastapi>=0.150.0",
+    "markdown-it-py>=4.0.0",
+    "openai>=3.35.1",
+    "psycopg[binary]>=3.3.6",
+    "pydantic>=2.14.1",
+    "pydantic-settings>=2.16.0",
+    "pyyaml>=6.0.3",
+    "qdrant-client>=1.19.1",
+    "sqlalchemy[asyncio]>=2.1.5",
+    "tiktoken>=0.12.0",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "httpx2>=2.15.1",
+    "mypy>=2.4.0",
+    "pip-audit>=2.10.1",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.17.1",
+    "types-pyyaml>=6.0.12.20250915",
+]
+
+[project.scripts]
+rag = "app.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "D",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Corpus validation and support scripts contain intentional long fixture strings.
+"scripts/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["app", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "-ra",
+    "--strict-config",
+    "--strict-markers",
+    "-m",
+    "not real_openai",
+]
+markers = [
+    "integration: requires real PostgreSQL and uses disposable test schemas",
+    "compatibility: verifies required behavior against explicitly started services",
+    "real_openai: performs explicitly enabled calls to the real OpenAI API",
+]

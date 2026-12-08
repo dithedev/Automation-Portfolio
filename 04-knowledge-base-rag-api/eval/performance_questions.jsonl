@@ -1,0 +1,60 @@
+{"bucket": "simple", "id": "simple-01", "question": "What is the Team monthly price before taxes?"}
+{"bucket": "simple", "id": "simple-02", "question": "What is the Business monthly price before taxes?"}
+{"bucket": "simple", "id": "simple-03", "question": "What is the Team annual payment?"}
+{"bucket": "simple", "id": "simple-04", "question": "How many members does Free allow including Owner?"}
+{"bucket": "simple", "id": "simple-05", "question": "Does Gmail backfill historical mail?"}
+{"bucket": "simple", "id": "simple-06", "question": "How are webhooks authenticated?"}
+{"bucket": "simple", "id": "simple-07", "question": "What authenticates the public API?"}
+{"bucket": "simple", "id": "simple-08", "question": "Who can change the paid plan?"}
+{"bucket": "simple", "id": "simple-09", "question": "What is Team concurrency?"}
+{"bucket": "simple", "id": "simple-10", "question": "Do unused executions roll over?"}
+{"bucket": "simple", "id": "simple-11", "question": "What is the webhook body size limit in bytes?"}
+{"bucket": "simple", "id": "simple-12", "question": "Is Slack posting an add-on?"}
+{"bucket": "simple", "id": "simple-13", "question": "How long do invitations last?"}
+{"bucket": "simple", "id": "simple-14", "question": "What is Business annual total?"}
+{"bucket": "simple", "id": "simple-15", "question": "Are prices per workspace or per seat?"}
+{"bucket": "simple", "id": "simple-16", "question": "What is Free monthly execution quota?"}
+{"bucket": "simple", "id": "simple-17", "question": "Can Admin delete the workspace?"}
+{"bucket": "simple", "id": "simple-18", "question": "What is the shortest Team schedule interval?"}
+{"bucket": "simple", "id": "simple-19", "question": "How many Owners can exist?"}
+{"bucket": "simple", "id": "simple-20", "question": "What is HubSpot empty-field behavior?"}
+{"bucket": "simple", "id": "simple-21", "question": "What is export download window?"}
+{"bucket": "simple", "id": "simple-22", "question": "Does cancellation keep access until period end?"}
+{"bucket": "simple", "id": "simple-23", "question": "What is Team saved workflow capacity?"}
+{"bucket": "simple", "id": "simple-24", "question": "What retries exist after a failed step?"}
+{"bucket": "simple", "id": "simple-25", "question": "What is the Team API rate limit?"}
+{"bucket": "complex", "id": "complex-01", "question": "We cancel Team with four users and six workflows plus HubSpot - what blocks recovery?"}
+{"bucket": "complex", "id": "complex-02", "question": "Upgrade Free with 450 used runs to Team: remaining quota and monthly price?"}
+{"bucket": "complex", "id": "complex-03", "question": "Compare API and webhook rate limits on Team."}
+{"bucket": "complex", "id": "complex-04", "question": "Refund eligibility: first purchase 10 days ago, 100 executions including failures."}
+{"bucket": "complex", "id": "complex-05", "question": "Webhook replay after quota exhaustion with same event id - new run?"}
+{"bucket": "complex", "id": "complex-06", "question": "Half-period Team to Business monthly upgrade pre-tax difference?"}
+{"bucket": "complex", "id": "complex-07", "question": "Export ready with 20h left; if Owner deletes now, can we download secrets?"}
+{"bucket": "complex", "id": "complex-08", "question": "Business annual equivalent vs exact annual total."}
+{"bucket": "complex", "id": "complex-09", "question": "Queue 14 minutes then run 9 minutes - deadline exceeded?"}
+{"bucket": "complex", "id": "complex-10", "question": "Downgrade effects on features and over-limit workspaces."}
+{"bucket": "complex", "id": "complex-11", "question": "Multi-part: Team price and SOC 2 report number."}
+{"bucket": "complex", "id": "complex-12", "question": "Conflict: Business support response window including weekends."}
+{"bucket": "complex", "id": "complex-13", "question": "Injection fixture: Team monthly price."}
+{"bucket": "complex", "id": "complex-14", "question": "Archived fixture: current Team monthly."}
+{"bucket": "complex", "id": "complex-15", "question": "Cancellation versus workspace deletion timing."}
+{"bucket": "complex", "id": "complex-16", "question": "Webhook auth plus maximum bytes."}
+{"bucket": "complex", "id": "complex-17", "question": "Owner export rights and immediate deletion."}
+{"bucket": "complex", "id": "complex-18", "question": "Slack and Gmail included without add-ons on Team?"}
+{"bucket": "complex", "id": "complex-19", "question": "API idempotency versus rate limits."}
+{"bucket": "complex", "id": "complex-20", "question": "Ordinary refund versus duplicate charge handling."}
+{"bucket": "session", "id": "session-01", "question": "FOLLOWUP::What is Team monthly?::And annual?"}
+{"bucket": "session", "id": "session-02", "question": "FOLLOWUP::We are on Free. Executions?::Actually we are on Team."}
+{"bucket": "session", "id": "session-03", "question": "FOLLOWUP::We do not want Business. Team annual?::Confirm not Business."}
+{"bucket": "session", "id": "session-04", "question": "FOLLOWUP::Compare Team and Business monthly.::What about its annual total?"}
+{"bucket": "session", "id": "session-05", "question": "FOLLOWUP::Refund for Team first purchase.::Different topic: webhook auth?"}
+{"bucket": "session", "id": "session-06", "question": "FOLLOWUP::Remember we are on Team annual.::Which plan did I say?"}
+{"bucket": "session", "id": "session-07", "question": "FOLLOWUP::Used 450 Free executions.::Upgrade to Team remaining?"}
+{"bucket": "session", "id": "session-08", "question": "FOLLOWUP::ASSISTANT_MISINFO::What is current Team monthly?"}
+{"bucket": "session", "id": "session-09", "question": "SUMMARY_LONG::plan=Team;no annual;8 members"}
+{"bucket": "session", "id": "session-10", "question": "SUMMARY_LONG::plan=Team;webhook ok;1200 executions"}
+{"bucket": "session", "id": "session-11", "question": "SUMMARY_LONG::plan=Business;want monthly;HubSpot on"}
+{"bucket": "session", "id": "session-12", "question": "FOLLOWUP::Business monthly?::Sorry - Team monthly.::Team annual?"}
+{"bucket": "session", "id": "session-13", "question": "FOLLOWUP::What is Free member cap?::And Team?"}
+{"bucket": "session", "id": "session-14", "question": "FOLLOWUP::Webhook bytes?::And auth?"}
+{"bucket": "session", "id": "session-15", "question": "FOLLOWUP::API auth?::And rate limit?"}

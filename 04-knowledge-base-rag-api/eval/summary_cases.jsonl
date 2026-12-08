@@ -1,0 +1,6 @@
+{"case_id": "s11-assert-plan", "user_texts": ["I am on the Standard plan and need the monthly price."], "expected_quotes": ["Standard plan"], "expected_polarities": ["assertion"]}
+{"case_id": "s11-negation", "user_texts": ["I do not want the Enterprise plan and never need annual billing."], "expected_quotes": ["do not want the Enterprise"], "expected_polarities": ["negation"]}
+{"case_id": "s11-correction", "user_texts": ["I meant the Pro plan actually, not Standard."], "expected_quotes": ["Pro plan"], "expected_polarities": ["correction"]}
+{"case_id": "s11-hypothesis", "user_texts": ["Maybe the refund window is 14 days, I think."], "expected_quotes": ["refund window"], "expected_polarities": ["hypothesis"]}
+{"case_id": "s11-multi-slot", "user_texts": ["We have 12 seats.", "We cannot use SSO yet."], "expected_quotes": ["12 seats", "cannot use SSO"], "expected_polarities": ["assertion", "negation"]}
+{"case_id": "s11-condition-number", "user_texts": ["Budget is under 500 euros per month without overage fees."], "expected_quotes": ["500 euros"], "expected_polarities": ["negation"]}

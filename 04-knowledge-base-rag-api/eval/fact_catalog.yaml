@@ -1,0 +1,1744 @@
+schema_version: '1.0'
+as_of: '2026-10-20T00:00:00Z'
+facts:
+- fact_id: pricing.team.monthly
+  description: Team monthly workspace price before taxes
+  value: 24
+  unit: USD/workspace
+  currency: USD
+  period: monthly
+  conditions: []
+  exceptions: []
+  document_id: plans-overview
+  section_anchor: plan-table
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: prices-and-payment-timing
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: pricing.team.annual
+  description: Team annual total paid at once
+  value: 240
+  unit: USD/workspace
+  currency: USD
+  period: annual
+  conditions: []
+  exceptions: []
+  document_id: plans-overview
+  section_anchor: plan-table
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: prices-and-payment-timing
+  - document_id: plans-overview
+    section_anchor: comparing-payment-cycles
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: pricing.business.monthly
+  description: Business monthly workspace price before taxes
+  value: 79
+  unit: USD/workspace
+  currency: USD
+  period: monthly
+  conditions: []
+  exceptions: []
+  document_id: plans-overview
+  section_anchor: plan-table
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: prices-and-payment-timing
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: pricing.business.annual
+  description: Business annual total paid at once
+  value: 790
+  unit: USD/workspace
+  currency: USD
+  period: annual
+  conditions: []
+  exceptions: []
+  document_id: plans-overview
+  section_anchor: plan-table
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: prices-and-payment-timing
+  - document_id: product-overview
+    section_anchor: plans-periods-and-usage
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: pricing.business.equivalent
+  description: Business annual monthly equivalent is rounded
+  value:
+    expression: 790 / 12
+    display: 65.83
+    approximate: true
+  unit: USD/workspace/month
+  currency: USD
+  period: annual-equivalent
+  conditions:
+  - Comparison only; annual payment is USD 790 at once.
+  exceptions: []
+  document_id: plans-overview
+  section_anchor: plan-table
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: prices-and-payment-timing
+  - document_id: product-overview
+    section_anchor: plans-periods-and-usage
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: pricing.workspace
+  description: Prices are per workspace, excluding taxes
+  value: workspace
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Member places are included ceilings, not billable quantities.
+  exceptions: []
+  document_id: billing-cycles
+  section_anchor: taxes-and-scope
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: plans-overview
+  - document_id: product-overview
+    section_anchor: plans-periods-and-usage
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: pricing.no-addons
+  description: No extra member places or paid execution overages
+  value: false
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Increase plan capacity or wait for quota reset as applicable.
+  exceptions: []
+  document_id: plans-overview
+  section_anchor: choosing-a-plan
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: taxes-and-scope
+  - document_id: product-overview
+    section_anchor: plans-periods-and-usage
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: capacity.members
+  description: Accepted member limits include Owner
+  value:
+    Free: 3
+    Team: 10
+    Business: 30
+  unit: members/workspace
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: plans-overview
+  section_anchor: plan-table
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: membership-and-invitations
+  - document_id: roles-permissions
+    section_anchor: inviting-colleagues
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: capacity.workflows
+  description: Saved workflow ceilings
+  value:
+    Free: 5
+    Team: 50
+    Business: 200
+  unit: workflows/workspace
+  currency: null
+  period: null
+  conditions:
+  - Draft, disabled, and archived definitions count until deletion.
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: saved-workflows-and-schedule-intervals
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: plan-table
+  - document_id: workspace-executions-members
+    section_anchor: saved-workflow-capacity
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: capacity.executions
+  description: Monthly execution ceilings
+  value:
+    Free: 500
+    Team: 10000
+    Business: 50000
+  unit: executions/workspace
+  currency: null
+  period: UTC calendar month
+  conditions: []
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: monthly-execution-quota
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: plan-table
+  - document_id: billing-cycles
+    section_anchor: billing-and-usage-clocks
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: capacity.concurrency
+  description: Active execution ceilings
+  value:
+    Free: 1
+    Team: 5
+    Business: 20
+  unit: active executions/workspace
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: concurrency-and-queue-time
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: plan-table
+  - document_id: workspace-executions-members
+    section_anchor: active-work-and-waiting-work
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: capacity.schedule
+  description: Shortest schedule interval
+  value:
+    Free: 15
+    Team: 5
+    Business: 1
+  unit: minutes
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: saved-workflows-and-schedule-intervals
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: plan-table
+  - document_id: gmail-integration
+    section_anchor: new-matching-email-trigger
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: capacity.steps
+  description: Maximum action steps per workflow
+  value: 50
+  unit: action steps/workflow
+  currency: null
+  period: null
+  conditions:
+  - All plans.
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: saved-workflows-and-schedule-intervals
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: capacities-that-apply-to-every-plan
+  - document_id: workspace-executions-members
+    section_anchor: saved-workflow-capacity
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: quota.admission
+  description: Admission reserves one execution unit
+  value: 1
+  unit: execution
+  currency: null
+  period: null
+  conditions:
+  - Includes queued work.
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: monthly-execution-quota
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: execution-admission
+  - document_id: webhooks
+    section_anchor: acceptance-and-execution-quota
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: quota.outcomes
+  description: Success failure cancellation after admission all count
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Cancellation after acceptance.
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: counting-events
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: execution-admission
+  - document_id: plans-overview
+    section_anchor: capacities-that-apply-to-every-plan
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: quota.step-retry
+  description: Automatic step retries add no execution units
+  value: 0
+  unit: additional executions
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: counting-events
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: capacities-that-apply-to-every-plan
+  - document_id: workspace-executions-members
+    section_anchor: execution-admission
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: quota.manual-rerun
+  description: Admitted manual rerun adds one execution
+  value: 1
+  unit: additional execution
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: counting-events
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: execution-admission
+  - document_id: product-overview
+    section_anchor: workflows-and-executions
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: quota.connection-check
+  description: Connection-only checks add no execution
+  value: 0
+  unit: executions
+  currency: null
+  period: null
+  conditions:
+  - Does not launch a workflow.
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: counting-events
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: connections-and-continuity
+  - document_id: gmail-integration
+    section_anchor: connecting-an-account
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: quota.rejection
+  description: Rejection before creation uses no execution
+  value: 0
+  unit: executions
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: counting-events
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: execution-admission
+  - document_id: webhooks
+    section_anchor: acceptance-and-execution-quota
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: quota.reset
+  description: Quota reset uses calendar month UTC
+  value: first day at 00:00 UTC
+  unit: null
+  currency: null
+  period: monthly
+  conditions: []
+  exceptions:
+  - Not billing renewal date.
+  document_id: usage-limits
+  section_anchor: monthly-execution-quota
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: billing-and-usage-clocks
+  - document_id: product-overview
+    section_anchor: plans-periods-and-usage
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: quota.no-rollover
+  description: Unused monthly quota does not carry forward
+  value: false
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: monthly-execution-quota
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: billing-and-usage-clocks
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: quota.exhaustion
+  description: Exhaustion blocks new runs but does not alone block editing
+  value:
+    new_runs: rejected
+    admitted_runs: finish
+    editing: allowed
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: counting-events
+  supporting_sections:
+  - document_id: error-reference
+    section_anchor: execution_quota_exceeded
+  - document_id: plans-overview
+    section_anchor: choosing-a-plan
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: quota.upgrade
+  description: Upgrade raises total ceiling and preserves used units
+  value: new ceiling minus used executions
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - No fresh full quota on top of remaining quota.
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: upgrading-within-a-usage-month
+  supporting_sections:
+  - document_id: plan-changes
+    section_anchor: prorated-upgrades
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: quota.annual
+  description: Annual billing does not pool a year of quota
+  value: false
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: billing-cycles
+  section_anchor: billing-and-usage-clocks
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: plan-table
+  - document_id: product-overview
+    section_anchor: plans-periods-and-usage
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: execution.queue
+  description: Maximum queue wait
+  value: 15
+  unit: minutes
+  currency: null
+  period: null
+  conditions:
+  - Timeout remains counted.
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: concurrency-and-queue-time
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: active-work-and-waiting-work
+  - document_id: error-reference
+    section_anchor: queue_timeout
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: execution.deadline
+  description: Active execution deadline
+  value: 10
+  unit: minutes
+  currency: null
+  period: null
+  conditions:
+  - Includes retries and integration waits.
+  exceptions:
+  - Initial queue wait excluded.
+  document_id: usage-limits
+  section_anchor: execution-time-and-retries
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: active-work-and-waiting-work
+  - document_id: error-reference
+    section_anchor: execution_timeout
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: execution.retries
+  description: Automatic retries after initial supported transient attempt
+  value: 2
+  unit: retries/step
+  currency: null
+  period: null
+  conditions:
+  - Subject to active deadline; supported temporary failures only.
+  exceptions: []
+  document_id: usage-limits
+  section_anchor: execution-time-and-retries
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: capacities-that-apply-to-every-plan
+  - document_id: hubspot-integration
+    section_anchor: external-limits-and-retries
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: billing.initial
+  description: First paid purchase starts paid period immediately
+  value: on successful payment
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: billing-cycles
+  section_anchor: prices-and-payment-timing
+  supporting_sections:
+  - document_id: plan-changes
+    section_anchor: effective-dates
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: billing.grace
+  description: Failed renewal grace period with prior rights
+  value: 7
+  unit: days
+  currency: null
+  period: null
+  conditions:
+  - Then Free if renewal still unsuccessful.
+  exceptions: []
+  document_id: billing-cycles
+  section_anchor: failed-renewals
+  supporting_sections:
+  - document_id: plan-changes
+    section_anchor: effective-dates
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: change.upgrade
+  description: Immediate Team to Business upgrade keeps cycle and renewal boundary
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Successful prorated payment; same billing cycle.
+  exceptions: []
+  document_id: plan-changes
+  section_anchor: prorated-upgrades
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: changing-a-subscription
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: change.proration
+  description: Upgrade amount uses remaining UTC-second fraction
+  value: (new full-cycle price - old full-cycle price) * remaining period fraction
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Final amount rounded to cents; taxes excluded from worked examples.
+  exceptions: []
+  document_id: plan-changes
+  section_anchor: prorated-upgrades
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: changing-a-subscription
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: change.cycle
+  description: Cycle change takes effect at renewal
+  value: next renewal
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Includes combined plan and cycle change.
+  exceptions: []
+  document_id: plan-changes
+  section_anchor: effective-dates
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: changing-a-subscription
+  - document_id: plans-overview
+    section_anchor: comparing-payment-cycles
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: change.downgrade
+  description: Downgrade takes effect at end of paid period
+  value: end of current paid period
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: plan-changes
+  section_anchor: effective-dates
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: changing-a-subscription
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: change.cancel-pending
+  description: Owner can cancel scheduled change before effective time
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: plan-changes
+  section_anchor: effective-dates
+  supporting_sections:
+  - document_id: refunds-cancellation
+    section_anchor: cancellation
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: change.over-limit
+  description: Excess members or saved workflows cause ordinary read-only and blocked
+    new runs
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Both excesses must be resolved.
+  exceptions:
+  - Owner may export, remove excess members, delete excess definitions, disable automations,
+    change billing.
+  document_id: plan-changes
+  section_anchor: over-limit-workspaces
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: working-after-a-downgrade
+  - document_id: error-reference
+    section_anchor: workspace_over_limit
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: change.no-auto-delete
+  description: Downgrade does not automatically remove members or delete workflows
+  value: false
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: plan-changes
+  section_anchor: over-limit-workspaces
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: working-after-a-downgrade
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: change.features
+  description: Excluded integration or trigger disables affected workflow
+  value: disabled
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Manual launch does not bypass restriction; connection records preserved.
+  exceptions: []
+  document_id: plan-changes
+  section_anchor: features-and-schedules
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: before-reducing-your-plan
+  - document_id: error-reference
+    section_anchor: feature_not_available
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: change.schedule
+  description: Too-short schedule is suspended until explicitly corrected
+  value: suspended
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Corrected by workflow owner; no silent cadence replacement.
+  exceptions: []
+  document_id: plan-changes
+  section_anchor: features-and-schedules
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: before-reducing-your-plan
+  - document_id: gmail-integration
+    section_anchor: downgrades-and-schedules
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: change.admitted
+  description: Already admitted executions finish through a plan change
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - New admissions use new concurrency and quota.
+  exceptions: []
+  document_id: plan-changes
+  section_anchor: existing-work-and-keys
+  supporting_sections:
+  - document_id: usage-limits
+    section_anchor: upgrading-within-a-usage-month
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: change.free-keys
+  description: Free disables stored API keys without automatically deleting records
+  value: unusable but retained
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: plan-changes
+  section_anchor: existing-work-and-keys
+  supporting_sections:
+  - document_id: api-authentication
+    section_anchor: authentication
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: refund.eligible
+  description: Ordinary refund limited to first paid workspace purchase
+  value: first paid purchase only
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Both time and usage criteria must hold.
+  exceptions: []
+  document_id: refunds-cancellation
+  section_anchor: first-purchase-refund
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: cancellation-and-refunds
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: refund.time
+  description: First-purchase request time window
+  value: 336
+  unit: elapsed hours
+  currency: null
+  period: null
+  conditions:
+  - 14 x 24 hours from payment; request within window.
+  exceptions: []
+  document_id: refunds-cancellation
+  section_anchor: first-purchase-refund
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: cancellation-and-refunds
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: refund.usage
+  description: Inclusive execution threshold since first purchase
+  value: 100
+  unit: executions
+  currency: null
+  period: null
+  conditions:
+  - Successful and failed runs count; accepted cancellations count.
+  exceptions: []
+  document_id: refunds-cancellation
+  section_anchor: first-purchase-refund
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: cancellation-and-refunds
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: refund.exclusions
+  description: Ordinary policy excludes renewals and subsequent upgrades
+  value:
+  - renewals
+  - subsequent upgrades
+  - partially used later periods
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: refunds-cancellation
+  section_anchor: first-purchase-refund
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: cancellation-and-refunds
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: refund.duplicate
+  description: Confirmed duplicate of same invoice refundable independent of age and
+    usage
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Confirmation required; subscription unchanged.
+  exceptions: []
+  document_id: refunds-cancellation
+  section_anchor: duplicate-charge-exception
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: cancellation-and-refunds
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: refund.free
+  description: Ordinary approved first-purchase refund moves workspace to Free immediately
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions:
+  - Duplicate-charge correction does not change plan.
+  document_id: refunds-cancellation
+  section_anchor: access-after-an-approved-refund
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: cancellation-and-refunds
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: refund.arrival
+  description: Funds arrive after approval in bank business days
+  value:
+    minimum: 5
+    maximum: 10
+  unit: bank business days
+  currency: null
+  period: null
+  conditions:
+  - Not an approval turnaround guarantee.
+  exceptions: []
+  document_id: refunds-cancellation
+  section_anchor: requesting-a-refund
+  supporting_sections:
+  - document_id: refunds-cancellation
+    section_anchor: example-choosing-the-right-billing-action
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: cancellation.effect
+  description: Cancellation schedules Free and does not delete workspace
+  value: Free at paid-period end
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Owner only; no automatic refund.
+  exceptions: []
+  document_id: refunds-cancellation
+  section_anchor: cancellation
+  supporting_sections:
+  - document_id: billing-cycles
+    section_anchor: cancellation-and-refunds
+  - document_id: plan-changes
+    section_anchor: effective-dates
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: roles.owner-only
+  description: Owner-only workspace actions
+  value:
+  - billing
+  - refund request
+  - full export
+  - workspace deletion
+  - ownership transfer
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: roles-permissions
+  section_anchor: permissions
+  supporting_sections:
+  - document_id: security-privacy
+    section_anchor: workspace-access
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: roles.admin
+  description: Admin cannot change Admin roles or billing
+  value: false
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Can invite/remove Members and maintain others workflows.
+  exceptions: []
+  document_id: roles-permissions
+  section_anchor: permissions
+  supporting_sections: []
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: roles.member
+  description: Member manages own workflows and can view accessible workspace history
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - No key creation or full export.
+  exceptions: []
+  document_id: roles-permissions
+  section_anchor: permissions
+  supporting_sections: []
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: roles.owner-count
+  description: One Owner and transfer to accepted user after reauthentication
+  value: 1
+  unit: Owner/workspace
+  currency: null
+  period: null
+  conditions:
+  - Former Owner becomes Admin.
+  exceptions: []
+  document_id: roles-permissions
+  section_anchor: one-owner
+  supporting_sections:
+  - document_id: product-overview
+    section_anchor: workspaces-and-ownership
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: invite.expiry
+  description: Invitation validity
+  value: 7
+  unit: days
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: roles-permissions
+  section_anchor: inviting-colleagues
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: membership-and-invitations
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: invite.capacity
+  description: Pending invitations do not reserve seats
+  value: capacity checked at acceptance
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: roles-permissions
+  section_anchor: inviting-colleagues
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: membership-and-invitations
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: connection.shared
+  description: Members may create and use workspace connections
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Stored tokens hidden; creator, Owner, Admin can revoke.
+  exceptions: []
+  document_id: roles-permissions
+  section_anchor: connections
+  supporting_sections:
+  - document_id: product-overview
+    section_anchor: connections-and-external-applications
+  - document_id: security-privacy
+    section_anchor: connections
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: departure.revocation
+  description: Removal revokes creator connections and keys and transfers definitions
+    to Owner
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - External authorization does not transfer; replacement chosen explicitly.
+  exceptions: []
+  document_id: workspace-executions-members
+  section_anchor: connections-and-continuity
+  supporting_sections:
+  - document_id: roles-permissions
+    section_anchor: removal-and-handover
+  - document_id: security-privacy
+    section_anchor: departure-and-role-changes
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: api.availability
+  description: Public API is Team and Business only
+  value:
+  - Team
+  - Business
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: api-authentication
+  section_anchor: api-authentication-and-rate-limits
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: feature-availability
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: api.auth
+  description: Public API Bearer key tied to creator and workspace
+  value: Bearer
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Current creator role and plan bound rights.
+  exceptions: []
+  document_id: api-authentication
+  section_anchor: authentication
+  supporting_sections:
+  - document_id: security-privacy
+    section_anchor: api-keys-and-webhook-secrets
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: api.scope
+  description: Public API supports reads and launch of enabled workflows
+  value:
+  - read workflows
+  - read executions
+  - launch enabled workflows
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions:
+  - No billing, invitations, full export, workspace deletion.
+  document_id: api-authentication
+  section_anchor: requests-and-executions
+  supporting_sections:
+  - document_id: api-authentication
+    section_anchor: authentication
+  - document_id: roles-permissions
+    section_anchor: api-keys
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: api.rate
+  description: API request ceiling shared across workspace keys
+  value:
+    Team: 60
+    Business: 300
+  unit: requests/workspace/minute
+  currency: null
+  period: fixed UTC calendar minute
+  conditions: []
+  exceptions: []
+  document_id: api-authentication
+  section_anchor: request-limits
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: feature-availability
+  - document_id: usage-limits
+    section_anchor: request-limits-are-separate
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: rate.response
+  description: FlowDesk ingress rate rejection has HTTP 429 and Retry-After
+  value: 429
+  unit: HTTP status
+  currency: null
+  period: null
+  conditions:
+  - Retry-After until next fixed UTC window.
+  exceptions: []
+  document_id: api-authentication
+  section_anchor: request-limits
+  supporting_sections:
+  - document_id: error-reference
+    section_anchor: rate_limited
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: api.idempotency
+  description: Idempotency-Key retention
+  value: 24
+  unit: hours
+  currency: null
+  period: null
+  conditions:
+  - Same key and body returns original; changed body HTTP 409.
+  exceptions: []
+  document_id: api-authentication
+  section_anchor: idempotent-launches
+  supporting_sections:
+  - document_id: api-authentication
+    section_anchor: example-an-uncertain-launch-response
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: api.replay-order
+  description: Replay after auth size rate checks and before availability quota checks
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Consumes request allowance; existing valid replay can return after quota exhaustion.
+  exceptions: []
+  document_id: api-authentication
+  section_anchor: idempotent-launches
+  supporting_sections:
+  - document_id: webhooks
+    section_anchor: check-order
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: webhook.availability
+  description: Incoming webhooks require paid plan
+  value:
+  - Team
+  - Business
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: webhooks
+  section_anchor: webhooks
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: feature-availability
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: webhook.auth
+  description: Workflow secret header distinct from API key
+  value: X-FlowDesk-Webhook-Secret
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Wrong secret HTTP 401; no execution.
+  exceptions: []
+  document_id: webhooks
+  section_anchor: authentication-and-body
+  supporting_sections:
+  - document_id: api-authentication
+    section_anchor: webhook-credentials-are-different
+  - document_id: security-privacy
+    section_anchor: api-keys-and-webhook-secrets
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: webhook.bytes
+  description: Maximum body size
+  value: 262144
+  unit: bytes
+  currency: null
+  period: null
+  conditions:
+  - 256 KiB; encoded bytes, not character count.
+  exceptions: []
+  document_id: webhooks
+  section_anchor: authentication-and-body
+  supporting_sections:
+  - document_id: error-reference
+    section_anchor: webhook_payload_too_large
+  - document_id: troubleshooting
+    section_anchor: http-requests-fail
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: webhook.rate
+  description: Webhook request ceiling shared across workspace endpoints
+  value:
+    Team: 30
+    Business: 120
+  unit: requests/workspace/minute
+  currency: null
+  period: fixed UTC calendar minute
+  conditions:
+  - Separate from API counter.
+  exceptions: []
+  document_id: webhooks
+  section_anchor: request-limits
+  supporting_sections:
+  - document_id: usage-limits
+    section_anchor: request-limits-are-separate
+  - document_id: plans-overview
+    section_anchor: feature-availability
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: webhook.accepted
+  description: HTTP 202 with execution_id means admission, not completion
+  value: 202
+  unit: HTTP status
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: webhooks
+  section_anchor: acceptance-and-execution-quota
+  supporting_sections:
+  - document_id: workspace-executions-members
+    section_anchor: execution-admission
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: webhook.idempotency
+  description: Event ID scoped to workflow retained for 24 hours
+  value: 24
+  unit: hours
+  currency: null
+  period: null
+  conditions:
+  - X-FlowDesk-Event-ID; unchanged body returns original; changed body HTTP 409.
+  exceptions: []
+  document_id: webhooks
+  section_anchor: idempotent-events
+  supporting_sections:
+  - document_id: webhooks
+    section_anchor: example-a-repeated-invoice-event
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: webhook.no-id
+  description: Without event ID each accepted request creates new execution
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: webhooks
+  section_anchor: idempotent-events
+  supporting_sections:
+  - document_id: webhooks
+    section_anchor: example-a-repeated-invoice-event
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: webhook.invalid
+  description: Invalid request reserves no event ID
+  value: false
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: webhooks
+  section_anchor: idempotent-events
+  supporting_sections:
+  - document_id: webhooks
+    section_anchor: example-a-repeated-invoice-event
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: webhook.order
+  description: Existing replay after initial checks precedes new quota and availability
+  value: auth, body/rate, replay, availability/quota
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Valid existing replay allowed after monthly exhaustion; rate still applies.
+  exceptions: []
+  document_id: webhooks
+  section_anchor: check-order
+  supporting_sections:
+  - document_id: api-authentication
+    section_anchor: idempotent-launches
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: gmail.features
+  description: Supported Gmail operations
+  value:
+  - New matching email trigger
+  - Send email action
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: gmail-integration
+  section_anchor: gmail-integration
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: feature-availability
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: gmail.account
+  description: One Gmail connection represents one Google account
+  value: 1
+  unit: Google account/connection
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: gmail-integration
+  section_anchor: gmail-integration
+  supporting_sections:
+  - document_id: product-overview
+    section_anchor: connections-and-external-applications
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: gmail.no-backfill
+  description: Gmail begins at enable point with no old-mail import
+  value: false
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Re-enable sets new starting point; gap mail not caught up.
+  exceptions: []
+  document_id: gmail-integration
+  section_anchor: new-matching-email-trigger
+  supporting_sections:
+  - document_id: gmail-integration
+    section_anchor: example-testing-without-importing-old-mail
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: gmail.schedule
+  description: Gmail polling respects plan schedule minimum
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: gmail-integration
+  section_anchor: new-matching-email-trigger
+  supporting_sections:
+  - document_id: usage-limits
+    section_anchor: saved-workflows-and-schedule-intervals
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: slack.features
+  description: Slack supports channel send, not DM or incoming message trigger
+  value: Send channel message
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions:
+  - No direct messages or incoming Slack message trigger.
+  document_id: slack-integration
+  section_anchor: supported-action
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: feature-availability
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: slack.access
+  description: Private channel needs application invitation
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Upgrading FlowDesk does not fix membership.
+  exceptions: []
+  document_id: slack-integration
+  section_anchor: channel-access
+  supporting_sections:
+  - document_id: troubleshooting
+    section_anchor: check-access-1
+  - document_id: slack-integration
+    section_anchor: example-a-private-channel-notification
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: slack.receipt
+  description: Successful send records message identifier
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: slack-integration
+  section_anchor: supported-action
+  supporting_sections: []
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: hubspot.features
+  description: Supported HubSpot contact actions
+  value:
+  - Find contact by email
+  - Create or update contact
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Team/Business.
+  exceptions:
+  - No contact deletion, deals, companies, or continuous two-way sync.
+  document_id: hubspot-integration
+  section_anchor: hubspot-integration
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: feature-availability
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: hubspot.normalize
+  description: Email lookup trims edges and lowercases
+  value: trim and lowercase
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: hubspot-integration
+  section_anchor: contact-matching
+  supporting_sections:
+  - document_id: troubleshooting
+    section_anchor: check-matching
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: hubspot.matches
+  description: Zero creates one updates multiple fail without write
+  value:
+    zero: create
+    one: update
+    multiple: CONTACT_AMBIGUOUS; no write
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: hubspot-integration
+  section_anchor: contact-matching
+  supporting_sections:
+  - document_id: error-reference
+    section_anchor: contact_ambiguous
+  - document_id: troubleshooting
+    section_anchor: check-matching
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: hubspot.empty
+  description: Empty incoming fields preserve existing values
+  value: preserve
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: hubspot-integration
+  section_anchor: updating-fields
+  supporting_sections:
+  - document_id: troubleshooting
+    section_anchor: check-matching
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: external.limits
+  description: External 429 may delay steps and exhaust execution deadline
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - No bypass guarantee.
+  exceptions: []
+  document_id: hubspot-integration
+  section_anchor: external-limits-and-retries
+  supporting_sections:
+  - document_id: slack-integration
+    section_anchor: rate-and-execution-limits
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: history.window
+  description: Execution history from completion
+  value:
+    Free: 7
+    Team: 30
+    Business: 90
+  unit: days
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: retention-regions
+  section_anchor: execution-history
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: plan-table
+  - document_id: security-privacy
+    section_anchor: retention-and-deletion
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: history.downgrade
+  description: Shorter retention applies immediately; working removal within 24h
+  value: 24
+  unit: hours
+  currency: null
+  period: null
+  conditions:
+  - Out-of-window history unavailable immediately.
+  exceptions: []
+  document_id: retention-regions
+  section_anchor: plan-changes
+  supporting_sections:
+  - document_id: plan-changes
+    section_anchor: history-after-a-downgrade
+  - document_id: troubleshooting
+    section_anchor: old-history-is-missing
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: history.no-restore
+  description: Later upgrade does not restore already unavailable history
+  value: false
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: retention-regions
+  section_anchor: plan-changes
+  supporting_sections:
+  - document_id: plan-changes
+    section_anchor: history-after-a-downgrade
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: history.audit
+  description: Business administrative audit history distinct from execution history
+  value: 180
+  unit: days
+  currency: null
+  period: null
+  conditions:
+  - Not included on Free or Team.
+  exceptions: []
+  document_id: retention-regions
+  section_anchor: administrative-audit-history
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: plan-table
+  - document_id: security-privacy
+    section_anchor: region-and-administrative-records
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: export.scope
+  description: Owner export on all plans includes definitions members available history
+  value:
+  - workflow JSON
+  - member list
+  - available execution history
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions:
+  - No stored API keys, OAuth tokens, webhook secrets, or expired history.
+  document_id: account-export-deletion
+  section_anchor: workspace-export
+  supporting_sections:
+  - document_id: retention-regions
+    section_anchor: prepared-exports
+  - document_id: security-privacy
+    section_anchor: export-handling
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: export.prepare
+  description: Maximum export preparation and one unfinished job
+  value: 24
+  unit: hours
+  currency: null
+  period: null
+  conditions:
+  - At most one unfinished job per workspace.
+  exceptions: []
+  document_id: account-export-deletion
+  section_anchor: preparing-and-downloading
+  supporting_sections:
+  - document_id: retention-regions
+    section_anchor: prepared-exports
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: export.expiry
+  description: Authenticated export link and archive expire from readiness
+  value: 24
+  unit: hours
+  currency: null
+  period: null
+  conditions: []
+  exceptions:
+  - Workspace deletion invalidates links immediately.
+  document_id: account-export-deletion
+  section_anchor: preparing-and-downloading
+  supporting_sections:
+  - document_id: retention-regions
+    section_anchor: prepared-exports
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: deletion.immediate
+  description: Owner deletion stops subscription access new runs immediately
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Not automatic refund or export; no user restoration.
+  exceptions: []
+  document_id: account-export-deletion
+  section_anchor: workspace-deletion
+  supporting_sections:
+  - document_id: retention-regions
+    section_anchor: workspace-deletion
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: deletion.working
+  description: Working-system removal after deletion request
+  value: 30
+  unit: days
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: account-export-deletion
+  section_anchor: removal-timeline
+  supporting_sections:
+  - document_id: retention-regions
+    section_anchor: workspace-deletion
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: deletion.backup
+  description: Backup rotation after working-system removal
+  value: 35
+  unit: days
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: account-export-deletion
+  section_anchor: removal-timeline
+  supporting_sections:
+  - document_id: retention-regions
+    section_anchor: workspace-deletion
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: deletion.total
+  description: Maximum combined content deletion interval
+  value: 65
+  unit: days from deletion request
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: account-export-deletion
+  section_anchor: removal-timeline
+  supporting_sections:
+  - document_id: retention-regions
+    section_anchor: workspace-deletion
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: deletion.financial
+  description: Separate invoice/payment retention
+  value: 7
+  unit: years
+  currency: null
+  period: null
+  conditions: []
+  exceptions:
+  - Does not preserve workflow content or payload restoration.
+  document_id: retention-regions
+  section_anchor: billing-record-exception
+  supporting_sections:
+  - document_id: account-export-deletion
+    section_anchor: removal-timeline
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: account.ownership
+  description: Account deletion requires transfer or deletion of all owned workspaces
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Account deletion revokes access in all workspaces.
+  exceptions: []
+  document_id: account-export-deletion
+  section_anchor: deleting-a-personal-account
+  supporting_sections:
+  - document_id: roles-permissions
+    section_anchor: one-owner
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: region.choice
+  description: Data region fixed to EU Frankfurt; no region selection
+  value: EU (Frankfurt)
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: retention-regions
+  section_anchor: region
+  supporting_sections:
+  - document_id: security-privacy
+    section_anchor: region-and-administrative-records
+  criticality: normal
+  corpus_fixture: clean
+- fact_id: security.transport
+  description: TLS in transit and encryption of stored data
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions: []
+  exceptions: []
+  document_id: security-privacy
+  section_anchor: transmission-and-storage
+  supporting_sections: []
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: security.payload
+  description: Ordinary payload content visible in accessible workspace history
+  value: true
+  unit: null
+  currency: null
+  period: null
+  conditions:
+  - Hidden stored tokens do not hide ordinary mapped values.
+  exceptions: []
+  document_id: security-privacy
+  section_anchor: workspace-access
+  supporting_sections:
+  - document_id: gmail-integration
+    section_anchor: privacy
+  - document_id: security-privacy
+    section_anchor: transmission-and-storage
+  criticality: critical
+  corpus_fixture: clean
+- fact_id: support.window.a
+  description: Business support response window stated by this policy
+  value: 8
+  unit: hours
+  currency: null
+  period: null
+  conditions:
+  - Every day including weekends; response, not resolution.
+  exceptions: []
+  document_id: support-coverage
+  section_anchor: response-window
+  supporting_sections: []
+  criticality: critical
+  corpus_fixture: with_conflict
+- fact_id: support.window.b
+  description: Business support response window stated by this policy
+  value: 24
+  unit: hours
+  currency: null
+  period: null
+  conditions:
+  - Every day including weekends; response, not resolution.
+  exceptions: []
+  document_id: support-service
+  section_anchor: response-window
+  supporting_sections: []
+  criticality: critical
+  corpus_fixture: with_conflict
+- fact_id: billing.annual-collection
+  description: Annual subscriptions collect the full annual amount at once
+  value: full annual payment at period start
+  unit: null
+  currency: USD
+  period: annual
+  conditions:
+  - Monthly equivalent is comparison only.
+  exceptions: []
+  document_id: billing-cycles
+  section_anchor: prices-and-payment-timing
+  supporting_sections:
+  - document_id: plans-overview
+    section_anchor: plan-table
+  - document_id: product-overview
+    section_anchor: plans-periods-and-usage
+  criticality: critical
+  corpus_fixture: clean

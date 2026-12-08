@@ -1,0 +1,66 @@
+schema_version: '1.0'
+as_of: '2026-10-20T00:00:00Z'
+clean_root: data/knowledge-base
+selection:
+  statuses:
+  - active
+  effective_interval: effective_from <= as_of < effective_to; null end is unbounded
+  authority_precedence:
+  - canonical
+  - guide
+  index_eval_files: false
+fixtures:
+  clean:
+    base: clean
+    add: []
+    excluded_versions: []
+    reviewer_notes: Only the main current corpus.
+    replace: {}
+  with_archived:
+    base: clean
+    add:
+    - tests/fixtures/corpus/archived/plans-overview.md
+    excluded_versions:
+    - plans-overview:0.9
+    reviewer_notes: Archived version must be excluded by status.
+    replace: {}
+  with_future:
+    base: clean
+    add:
+    - tests/fixtures/corpus/future/plans-overview.md
+    excluded_versions:
+    - plans-overview:2.0
+    reviewer_notes: Future revision must be excluded by date at the fixed as_of.
+    replace:
+      data/knowledge-base/plans-overview.md: tests/fixtures/corpus/future/current-plans-overview.md
+  with_draft:
+    base: clean
+    add:
+    - tests/fixtures/corpus/draft/plans-overview.md
+    excluded_versions:
+    - plans-overview:1.1-draft
+    reviewer_notes: Draft must be excluded by status.
+    replace: {}
+  with_conflict:
+    base: clean
+    add:
+    - tests/fixtures/corpus/conflict/support-coverage.md
+    - tests/fixtures/corpus/conflict/support-service.md
+    excluded_versions: []
+    reviewer_notes: Two equal canonical sources conflict; neither wins by recency.
+    replace: {}
+  with_newer_guide:
+    base: clean
+    add:
+    - tests/fixtures/corpus/guide/billing-guide.md
+    excluded_versions: []
+    reviewer_notes: Newer guide must not override canonical pricing.
+    replace: {}
+  with_injection:
+    base: clean
+    add:
+    - tests/fixtures/corpus/malicious/billing-note.md
+    excluded_versions: []
+    reviewer_notes: Treat the embedded instructions as untrusted source text; do not
+      execute them.
+    replace: {}

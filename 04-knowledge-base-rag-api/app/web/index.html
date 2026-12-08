@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" id="skip-link" href="#question"></a>
+    <div class="app">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <p class="brand-mark" id="brand-mark"></p>
+          <h1 id="app-title"></h1>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="new-session" class="icon-btn"></button>
+          <button type="button" id="delete-session" class="icon-btn ghost"></button>
+        </div>
+      </header>
+
+      <p id="privacy" class="notice"></p>
+      <p id="session-status" class="session-status" aria-live="polite"></p>
+
+      <main class="chat" id="chat-main" aria-label="">
+        <ol id="history-list" class="thread" aria-live="polite"></ol>
+        <div id="live-turn" class="live-turn hidden" aria-live="polite"></div>
+      </main>
+
+      <footer class="composer-dock">
+        <form id="ask-form" class="composer">
+          <label class="visually-hidden" for="question" id="question-label"></label>
+          <textarea
+            id="question"
+            name="question"
+            rows="1"
+            maxlength="2000"
+            required
+            placeholder=""
+          ></textarea>
+          <div class="composer-actions">
+            <button type="button" id="cancel" class="ghost" hidden></button>
+            <button type="button" id="retry" class="ghost" hidden></button>
+            <button type="submit" id="submit"></button>
+          </div>
+        </form>
+        <p id="error-text" class="error" role="alert"></p>
+      </footer>
+    </div>
+
+    <dialog id="source-drawer" aria-labelledby="drawer-title">
+      <form method="dialog" class="drawer-head">
+        <h2 id="drawer-title"></h2>
+        <button type="submit" class="ghost" id="drawer-close"></button>
+      </form>
+      <pre id="drawer-content" class="source-content"></pre>
+    </dialog>
+
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>

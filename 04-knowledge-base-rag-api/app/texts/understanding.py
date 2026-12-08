@@ -1,0 +1,11 @@
+"""Store query-analysis validation messages outside understanding logic."""
+
+ANALYSIS_INPUT_EMPTY = "Query analysis input must contain non-whitespace text."
+ANALYSIS_GOALS_INVALID = "Query analysis goals must be unique and within the allowlist."
+ANALYSIS_PARTS_INVALID = "Query analysis parts must be unique and at most eight."
+ANALYSIS_SEARCH_QUERIES_INVALID = "Each part requires one or two search queries."
+ANALYSIS_CONSTRAINT_INVALID = "Query analysis constraints or clarification are invalid."
+ANALYSIS_PROVIDER_FAILED = "Query analysis provider request failed."
+ANALYSIS_OUTPUT_INVALID = "Query analysis output failed schema or provenance validation."
+ANALYSIS_PROTECTED_VALUE_LOST = "Protected number, negation, or identifier was dropped."
+ANALYSIS_KEYWORD_FALLBACK_FORBIDDEN = "Keyword fallback after failed analysis is forbidden."

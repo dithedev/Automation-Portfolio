@@ -1,0 +1,52 @@
+# Local environment and secrets
+.venv/
+.env
+.env.*
+!.env.example
+!.env.cloud.example
+*.pem
+*.key
+credentials.json
+service-account.json
+*.p12
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Coverage reports
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# IDE settings
+.idea/
+.vscode/
+.cursor/
+
+# Local runtime output
+logs/
+tmp/
+# Local manual QA playbook (keep on disk; never commit)
+tmp/manual-qa.ru.md
+tmp_*.json
+*.log
+reports/*
+!reports/.gitkeep
+docker-compose.override.yml
+
+# Operating system files
+.DS_Store
+Thumbs.db

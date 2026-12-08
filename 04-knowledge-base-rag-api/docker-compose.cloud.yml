@@ -1,0 +1,11 @@
+# Optional operator overlay: publish only the app HTTP port behind a gateway.
+# NEVER publish Postgres or Qdrant ports. Prefer managed Supabase + Qdrant Cloud
+# (see README hosted notes and .env.cloud.example) instead of exposing local DB/vector.
+
+services:
+  app:
+    ports:
+      - "${APP_PUBLIC_BIND:-127.0.0.1}:${APP_PORT:-8000}:8000"
+    environment:
+      APP_ENV: ${APP_ENV:-cloud}
+      PUBLIC_MODE: ${PUBLIC_MODE:-true}

@@ -1,0 +1,22 @@
+# Retrieval evaluation profiles define baselines and ablation variants.
+profiles:
+  hybrid:
+    mode: hybrid
+    expand: true
+    description: Hybrid RRF with parent and neighbor expansion
+  hybrid_no_expansion:
+    mode: hybrid
+    expand: false
+    description: Hybrid RRF without expansion
+  dense:
+    mode: dense
+    expand: false
+    description: Dense-only exact search
+  sparse:
+    mode: sparse
+    expand: false
+    description: BM25-only sparse search
+
+ablations:
+  chunk_targets: [250, 350, 500]
+  overlaps: [0, 50]

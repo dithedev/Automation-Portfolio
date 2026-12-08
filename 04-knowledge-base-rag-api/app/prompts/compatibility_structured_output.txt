@@ -1,0 +1,4 @@
+Return one structured compatibility result.
+Set the effort field to "{reasoning_effort}" exactly.
+Set the value field to "ok".
+Do not include additional information.
