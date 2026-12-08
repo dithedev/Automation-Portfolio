@@ -1,0 +1,163 @@
+name: Validate Knowledge Base RAG API
+
+on:
+  push:
+    paths:
+      - "04-knowledge-base-rag-api/**"
+      - ".github/workflows/04-knowledge-base-rag-api.yml"
+  pull_request:
+    paths:
+      - "04-knowledge-base-rag-api/**"
+      - ".github/workflows/04-knowledge-base-rag-api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: knowledge-base-rag-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Quality, tests, and container
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: 04-knowledge-base-rag-api
+
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: knowledge_base
+      POSTGRES_USER: knowledge_base
+      POSTGRES_PASSWORD: ci-development-password
+      DATABASE_CONNECT_TIMEOUT_SECONDS: 5
+      QDRANT_URL: http://127.0.0.1:6333
+      QDRANT_TIMEOUT_SECONDS: 5
+      OPENAI_MODEL: gpt-6-luna
+      OPENAI_TIMEOUT_SECONDS: 30
+      EMBEDDING_MODEL: text-embedding-3-small
+      EMBEDDING_DIMENSIONS: 1536
+
+    services:
+      postgres:
+        image: postgres:17.11-bookworm
+        env:
+          POSTGRES_DB: knowledge_base
+          POSTGRES_USER: knowledge_base
+          POSTGRES_PASSWORD: ci-development-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U knowledge_base -d knowledge_base"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+
+      qdrant:
+        image: qdrant/qdrant:v1.19.2
+        env:
+          QDRANT__TELEMETRY_DISABLED: "true"
+        ports:
+          - 6333:6333
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            04-knowledge-base-rag-api/uv.lock
+            04-knowledge-base-rag-api/pyproject.toml
+
+      - name: Install locked dependencies
+        run: uv sync --locked --dev
+
+      - name: Check formatting
+        run: uv run ruff format --check .
+
+      - name: Run lint checks
+        run: uv run ruff check .
+
+      - name: Run static type checks
+        run: uv run mypy
+
+      - name: Validate corpus structure
+        run: uv run python scripts/validate_corpus.py
+
+      - name: Apply explicit database migrations
+        run: uv run alembic upgrade head
+
+      - name: Run repository integration tests
+        run: uv run pytest tests/integration -v
+
+      - name: Check migration and metadata agreement
+        run: uv run alembic check
+
+      - name: Run unit and architecture tests
+        run: uv run pytest tests/unit tests/architecture -v
+
+      - name: Audit Python dependencies
+        run: uv run pip-audit
+
+      - name: Wait for Qdrant
+        run: >
+          curl
+          --fail
+          --silent
+          --show-error
+          --retry 20
+          --retry-connrefused
+          --retry-delay 1
+          http://127.0.0.1:6333/readyz
+
+      - name: Run local-service compatibility tests
+        run: >
+          uv run pytest
+          -m "compatibility and not real_openai"
+          tests/compatibility
+          -v
+
+      - name: Build runtime image
+        run: docker build --tag knowledge-base-rag-api:ci .
+
+      - name: Verify non-root runtime and package resources
+        run: |
+          docker run --rm \
+            --entrypoint python \
+            knowledge-base-rag-api:ci \
+            -c "import os; assert os.geteuid() == 10001"
+
+          docker run --rm \
+            --entrypoint python \
+            knowledge-base-rag-api:ci \
+            -c "from app.texts.prompt_catalog import COMPATIBILITY_EMBEDDING_INPUT; assert COMPATIBILITY_EMBEDDING_INPUT"
+
+      - name: Verify containerized health endpoint
+        run: |
+          container_id="$(docker run --detach --network host --env POSTGRES_HOST --env POSTGRES_PORT --env POSTGRES_DB --env POSTGRES_USER --env POSTGRES_PASSWORD knowledge-base-rag-api:ci)"
+          trap 'docker rm --force "${container_id}"' EXIT
+
+          response="$(
+            curl \
+              --fail \
+              --silent \
+              --show-error \
+              --retry 20 \
+              --retry-connrefused \
+              --retry-delay 1 \
+              http://127.0.0.1:8000/health
+          )"
+
+          test "${response}" = '{"status":"ok"}'
