@@ -201,7 +201,7 @@ class Settings(BaseSettings):
     user_agent: str = Field(
         default=(
             "AutomatedNewsIntelligencePipeline/0.1 "
-            "(https://github.com/dithedev/automation-portfolio)"
+            "(https://github.com/dithedev/Automation-Portfolio)"
         ),
         min_length=10,
         max_length=200,
