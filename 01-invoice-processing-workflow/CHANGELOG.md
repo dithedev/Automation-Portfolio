@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.2] - 2026-12-09
+
+### Changed
+
+- migrated invoice extraction from deprecated `gpt-4o-mini` to `gpt-6-luna`;
+- configured low reasoning effort and raised the output ceiling to leave room for reasoning tokens;
+- updated the model audit fallback, setup documentation, and example Google Sheets row.
+
 ## [0.1.1] - 2026-09-07
 
 ### Changed

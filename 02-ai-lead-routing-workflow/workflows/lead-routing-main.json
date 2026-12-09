@@ -174,10 +174,10 @@
     },
     {
       "parameters": {
-        "model":{"__rl":true,"value":"gpt-4o-mini","mode":"list","cachedResultName":"gpt-4o-mini"},
+        "model":{"__rl":true,"value":"gpt-6-luna","mode":"list","cachedResultName":"gpt-6-luna"},
         "responsesApiEnabled":true,
         "builtInTools":{},
-        "options":{"temperature":0.1,"maxTokens":700}
+        "options":{"maxTokens":8000,"extraBody":"{\"reasoning\":{\"effort\":\"low\"}}"}
       },
       "type":"@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion":1.3,
@@ -199,6 +199,7 @@
       "parameters": {
         "resource":"contact",
         "operation":"upsert",
+        "authentication":"oAuth2",
         "email":"={{ $json.email }}",
         "additionalFields": {
           "firstName":"={{ $json.first_name }}",

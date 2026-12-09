@@ -134,7 +134,7 @@ The webhook contract is strict: a different binary field name is rejected as a m
 
 This is an intake check, not malware scanning or complete PDF validation.
 
-`Extract Invoice with OpenAI` uses the native n8n OpenAI node and sends the PDF binary directly to the Responses API. It uses `gpt-4o-mini`, a JSON Schema response format, and `store: false`. There is no separate Files API upload or delete step.
+`Extract Invoice with OpenAI` uses the native n8n OpenAI node and sends the PDF binary directly to the Responses API. It uses `gpt-6-luna` with low reasoning effort, a 12,000-token output ceiling, a JSON Schema response format, and `store: false`. The larger ceiling leaves room for reasoning tokens while the strict schema keeps the visible response compact. There is no separate Files API upload or delete step.
 
 `Validate Invoice Data` then checks required fields, document type, confidence, date and currency formats, non-negative amounts, and `subtotal + tax_amount = total_amount` with tolerance `0.02`. A schema-valid response can still become `needs_review`.
 

@@ -54,15 +54,15 @@ Select it in `Protected Lead Webhook`. The secret is not exported in the workflo
 
 ### OpenAI
 
-Select your credential in `OpenAI Chat Model`. Keep `Use Responses API` enabled. The default model is `gpt-4o-mini`; verify that it is available in your account before testing.
+Select your credential in `OpenAI Chat Model`. Keep `Use Responses API` enabled. The configured model is `gpt-6-luna`; verify that it is available in your account before testing. The node sends low reasoning effort through **Extra Body**, removes sampling temperature because it is incompatible with active reasoning, and uses an 8,000-token output ceiling to leave room for reasoning tokens.
 
-Extraction confidence is model-dependent. In the cold-lead fixture, `gpt-4o-mini` may return confidence below 0.65 and therefore trigger the intentional `needs_review` safety fallback, while `gpt-4o` may return `cold`. Do not lower the confidence threshold merely to force the fixture into a particular tier; record the model and confidence with the acceptance result.
+Extraction confidence is model-dependent. `gpt-6-luna` may return a different confidence or classification from earlier models, so the cold-lead fixture can intentionally fall back to `needs_review` when confidence is below 0.65. Do not lower the confidence threshold merely to force the fixture into a particular tier; record the model and confidence with the acceptance result.
 
 ### HubSpot
 
-Connect HubSpot through the credential method shown by your current n8n version. Grant only the contact scopes required to read/write CRM contacts. Select the credential in `HubSpot Create or Update Contact`.
+Use HubSpot OAuth2 authentication (`authentication: oAuth2` on the node). App/API-token credentials map to the wrong type and can fail with “Node does not have any credentials set for hubspotApi”. Grant only the contact scopes required to read/write CRM contacts. Select the OAuth2 credential in `HubSpot Create or Update Contact`.
 
-The imported node is preconfigured with `Contact` → `Create or Update` and an email expression. After selecting the credential, confirm that the Email field still shows `{{ $json.email }}` in Expression mode. You should not need to re-select the operation or rebuild the expression.
+The imported node is preconfigured with `Contact` → `Create or Update`, OAuth2 authentication, and an email expression. After selecting the credential, confirm that the Email field still shows `{{ $json.email }}` in Expression mode. You should not need to re-select the operation or rebuild the expression.
 
 The MVP uses standard contact fields only: email, first name, last name, company name, phone number, and lifecycle stage. In the imported n8n node, confirm that the visible **Company Name** and **Phone Number** fields contain the expressions `{{ $json.company }}` and `{{ $json.phone }}`. The underlying n8n parameter names are `companyName` and `phoneNumber`; using `company` or `phone` as node parameter names does not populate the HubSpot properties. No custom HubSpot properties or pipeline IDs are required.
 

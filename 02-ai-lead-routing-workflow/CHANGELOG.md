@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.1] - 2026-12-09
+
+### Changed
+
+- migrated structured lead extraction from deprecated `gpt-4o-mini` to `gpt-6-luna`;
+- configured low reasoning effort through the Responses API and removed sampling temperature;
+- raised the output ceiling to leave room for reasoning tokens and updated model-specific setup guidance.
+
 ## [0.1.0] - 2026-09-08
 
 ### Added
