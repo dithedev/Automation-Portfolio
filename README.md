@@ -22,7 +22,7 @@ These are demo implementations created for portfolio review and technical explor
 - Python backend development and API integration;
 - webhooks, REST APIs, JSON, and binary file processing;
 - integrations with PostgreSQL, Google Sheets, Gmail, Telegram, and CRM-like systems;
-- Structured Outputs, RAG, and controlled use of LLMs;
+- Structured Outputs, RAG, AI agents, tool calling, and MCP;
 - data validation, deduplication, and idempotency;
 - retries, error paths, human review, and audit trails;
 - testing, CI, and reproducible setup;
@@ -39,7 +39,7 @@ Each project is organized in its own directory with a dedicated `README.md`, doc
 | 03 | [Automated News Intelligence Pipeline](03-automated-news-intelligence-pipeline/) | Python | Collects RSS sources, removes duplicates, stores articles in PostgreSQL, and delivers topic-based Telegram digests. | Available |
 | 04 | [Knowledge Base RAG API](04-knowledge-base-rag-api/) | Python + AI | Ingests a knowledge base, creates embeddings, retrieves relevant context, returns cited answers, and evaluates retrieval quality. | Available |
 | 05 | `customer-support-order-routing` | n8n + mock API + AI | Classifies support requests, retrieves order data through an API, and chooses between an automated response and human escalation. | Coming soon |
-| 06 | `content-processing-api` | Python + AI + web UI | Extracts content from URLs, produces structured AI output, exposes an API and web interface, and persists processing results. | Coming soon |
+| 06 | `ai-front-desk-booking-agent` | n8n + Python + MCP + AI | Uses an AI agent to manage appointments, call booking tools, prevent scheduling conflicts, fill cancelled slots from a waitlist, and escalate exceptional cases to a human. | Coming soon |
 | 07 | `customer-data-sync` | n8n, no AI | Synchronizes customer data, reconciles records, handles conflicts, and prevents duplicate operations through idempotent processing. | Coming soon |
 
 Project names marked `Coming soon` will become active links when their repositories are published.
@@ -48,9 +48,9 @@ Project names marked `Coming soon` will become active links when their repositor
 
 | Track | Projects | Skills Demonstrated |
 |---|---|---|
-| n8n automation | 01, 02, 07 | Workflow design, integrations, branching, reliability, and idempotency |
-| Python systems | 03, 04, 06 | Backend development, APIs, databases, testing, and containerization |
-| Hybrid architecture | 05 | Connecting low-code workflows with a custom API and AI components |
+| n8n automation | 01, 02, 07 | Workflow design, integrations, branching, AI agents, reliability, and idempotency |
+| Python systems | 03, 04 | Backend development, APIs, databases, RAG, testing, and containerization |
+| Hybrid architecture | 05, 06 | Connecting n8n workflows and AI agents with custom Python APIs, MCP tools, databases, and human escalation |
 
 ## How to Explore the Portfolio
 
