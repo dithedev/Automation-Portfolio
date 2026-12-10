@@ -38,7 +38,7 @@ Each project is organized in its own directory with a dedicated `README.md`, doc
 | 02 | [AI Lead Intake & CRM Routing](02-ai-lead-routing-workflow/) | n8n + AI | Receives leads through a webhook, classifies and scores them, creates CRM records, and routes follow-up actions. | Available |
 | 03 | [Automated News Intelligence Pipeline](03-automated-news-intelligence-pipeline/) | Python | Collects RSS sources, removes duplicates, stores articles in PostgreSQL, and delivers topic-based Telegram digests. | Available |
 | 04 | [Knowledge Base RAG API](04-knowledge-base-rag-api/) | Python + AI | Ingests a knowledge base, creates embeddings, retrieves relevant context, returns cited answers, and evaluates retrieval quality. | Available |
-| 05 | `customer-support-order-routing` | n8n + mock API + AI | Classifies support requests, retrieves order data through an API, and chooses between an automated response and human escalation. | Coming soon |
+| 05 | `ai-customer-support-orchestration` | n8n + Python API + AI | Classifies and prioritizes support requests, verifies customer identity and order data, applies deterministic resolution rules, drafts grounded responses, and routes risky cases for human approval. | Coming soon |
 | 06 | `ai-front-desk-booking-agent` | n8n + Python + MCP + AI | Uses an AI agent to manage appointments, call booking tools, prevent scheduling conflicts, fill cancelled slots from a waitlist, and escalate exceptional cases to a human. | Coming soon |
 | 07 | `customer-data-sync` | n8n, no AI | Synchronizes customer data, reconciles records, handles conflicts, and prevents duplicate operations through idempotent processing. | Coming soon |
 
@@ -48,7 +48,7 @@ Project names marked `Coming soon` will become active links when their repositor
 
 | Track | Projects | Skills Demonstrated |
 |---|---|---|
-| n8n automation | 01, 02, 07 | Workflow design, integrations, branching, AI agents, reliability, and idempotency |
+| n8n automation | 01, 02, 07 | Workflow design, integrations, branching, reliability, and idempotency |
 | Python systems | 03, 04 | Backend development, APIs, databases, RAG, testing, and containerization |
 | Hybrid architecture | 05, 06 | Connecting n8n workflows and AI agents with custom Python APIs, MCP tools, databases, and human escalation |
 
