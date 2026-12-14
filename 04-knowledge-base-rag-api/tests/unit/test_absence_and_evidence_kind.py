@@ -953,8 +953,7 @@ async def test_post_repair_verify_gate_rejects_unsupported_sibling() -> None:
                 claim_id="c1",
                 part_id="p1",
                 text=(
-                    "The available tiers listed are Widget Free, Widget Team, "
-                    "and Widget Business."
+                    "The available tiers listed are Widget Free, Widget Team, and Widget Business."
                 ),
                 evidence_refs=("S1",),
                 claim_type="fact",
