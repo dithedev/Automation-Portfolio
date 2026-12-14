@@ -1,3 +1,4 @@
+# Path-filtered CI for project 03.
 name: Validate News Intelligence Pipeline
 
 on:
