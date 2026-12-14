@@ -37,6 +37,7 @@ jobs:
       DATABASE_CONNECT_TIMEOUT_SECONDS: 5
       QDRANT_URL: http://127.0.0.1:6333
       QDRANT_TIMEOUT_SECONDS: 5
+      OPENAI_API_KEY: sk-ci-placeholder-not-used
       OPENAI_MODEL: gpt-6-luna
       OPENAI_TIMEOUT_SECONDS: 30
       EMBEDDING_MODEL: text-embedding-3-small
