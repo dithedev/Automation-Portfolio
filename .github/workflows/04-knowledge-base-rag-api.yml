@@ -147,7 +147,23 @@ jobs:
 
       - name: Verify containerized health endpoint
         run: |
-          container_id="$(docker run --detach --network host --env POSTGRES_HOST --env POSTGRES_PORT --env POSTGRES_DB --env POSTGRES_USER --env POSTGRES_PASSWORD knowledge-base-rag-api:ci)"
+          container_id="$(
+            docker run --detach --network host \
+              --env POSTGRES_HOST \
+              --env POSTGRES_PORT \
+              --env POSTGRES_DB \
+              --env POSTGRES_USER \
+              --env POSTGRES_PASSWORD \
+              --env DATABASE_CONNECT_TIMEOUT_SECONDS \
+              --env QDRANT_URL \
+              --env QDRANT_TIMEOUT_SECONDS \
+              --env OPENAI_API_KEY \
+              --env OPENAI_MODEL \
+              --env OPENAI_TIMEOUT_SECONDS \
+              --env EMBEDDING_MODEL \
+              --env EMBEDDING_DIMENSIONS \
+              knowledge-base-rag-api:ci
+          )"
           trap 'docker rm --force "${container_id}"' EXIT
 
           response="$(
