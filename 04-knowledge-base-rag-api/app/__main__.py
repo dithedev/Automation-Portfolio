@@ -9,6 +9,7 @@ from app.constants import APP_HOST_DEFAULT, APP_PORT_DEFAULT
 
 
 def main() -> None:
+    """Start uvicorn on a selector event loop (Windows-safe for Psycopg)."""
     config = uvicorn.Config(
         "app.main:app",
         host=APP_HOST_DEFAULT,

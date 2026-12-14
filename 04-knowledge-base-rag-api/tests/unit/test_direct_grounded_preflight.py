@@ -10,7 +10,6 @@ import pytest
 from app.config import get_settings
 from app.conversation.memory import HistoryLabel
 from app.domain.enums import AnswerStatus, MessageRole
-from app.observability.latency import StageName, StageOutcome
 from app.retrieval.models import (
     HydratedChunk,
     PackedEvidence,

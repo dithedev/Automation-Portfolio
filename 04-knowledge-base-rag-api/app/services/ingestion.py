@@ -74,6 +74,7 @@ class IngestionService:
         prompts: Sequence[PromptFingerprint] = (),
         sample_verify_limit: int = INGESTION_SAMPLE_VERIFY_LIMIT,
     ) -> None:
+        """Wire storage, index, and embedding dependencies for ingestion runs."""
         self._work_factory = work_factory
         self._index = index
         self._embeddings = embeddings

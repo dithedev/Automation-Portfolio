@@ -77,6 +77,7 @@ class FeedFetch:
             if self.entries_count != 0:
                 raise ValueError(FETCH_NOT_MODIFIED_ENTRIES_FORBIDDEN)
 
-        elif self.status is FeedFetchStatus.SUCCESS:
-            if self.http_status is None or not 200 <= self.http_status <= 299:
-                raise ValueError(FETCH_SUCCESS_HTTP_REQUIRED)
+        elif self.status is FeedFetchStatus.SUCCESS and (
+            self.http_status is None or not 200 <= self.http_status <= 299
+        ):
+            raise ValueError(FETCH_SUCCESS_HTTP_REQUIRED)

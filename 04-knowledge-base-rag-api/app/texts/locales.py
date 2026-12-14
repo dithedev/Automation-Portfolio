@@ -10,6 +10,7 @@ from typing import Any
 
 @lru_cache(maxsize=8)
 def load_locale(language: str) -> dict[str, str]:
+    """Load flattened locale strings for ``language``, falling back to English."""
     code = (language or "en").lower().split("-", 1)[0]
     package = files("app.texts").joinpath("locales")
     path = package.joinpath(f"{code}.json")
@@ -20,6 +21,7 @@ def load_locale(language: str) -> dict[str, str]:
 
 
 def locale_string(language: str, key: str, default: str = "") -> str:
+    """Return one locale string by ``key``, with English then ``default`` fallback."""
     bundle = load_locale(language)
     if key in bundle:
         return bundle[key]

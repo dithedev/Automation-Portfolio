@@ -864,7 +864,9 @@ def test_sibling_supports_catalog_safe_status_abstains() -> None:
             AnswerClaim(
                 claim_id="c1",
                 part_id="p1",
-                text="The available tiers listed are Widget Free, Widget Team, and Widget Business.",
+                text=(
+                    "The available tiers listed are Widget Free, Widget Team, and Widget Business."
+                ),
                 evidence_refs=("S1",),
                 claim_type="fact",
             ),
@@ -950,7 +952,10 @@ async def test_post_repair_verify_gate_rejects_unsupported_sibling() -> None:
             AnswerClaim(
                 claim_id="c1",
                 part_id="p1",
-                text="The available tiers listed are Widget Free, Widget Team, and Widget Business.",
+                text=(
+                    "The available tiers listed are Widget Free, Widget Team, "
+                    "and Widget Business."
+                ),
                 evidence_refs=("S1",),
                 claim_type="fact",
             ),

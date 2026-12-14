@@ -34,10 +34,10 @@ from app.observability.ask_request_context import (
     get_ask_side_channel,
     persist_latency_snapshot,
 )
-from app.providers.llm import ParseCallMetadata
 from app.observability.latency import LatencyRecorder
 from app.observability.logging import emit_event
 from app.providers.deadline import set_deadline_clock
+from app.providers.llm import ParseCallMetadata
 from app.providers.retry import DeadlineClock, DeadlineExceededError
 from app.services.ask_pipeline import ask
 from app.services.conversations import ConversationService

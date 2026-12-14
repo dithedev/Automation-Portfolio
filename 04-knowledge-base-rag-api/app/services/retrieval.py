@@ -94,6 +94,7 @@ class RetrievalService:
         embedding_model: str,
         embedding_dimensions: int,
     ) -> None:
+        """Wire storage, index, embeddings, and retrieval knobs for search."""
         self._work_factory = work_factory
         self._index = index
         self._embeddings = embeddings
