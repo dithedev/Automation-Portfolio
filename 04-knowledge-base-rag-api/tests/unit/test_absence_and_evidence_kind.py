@@ -248,14 +248,10 @@ def test_supports_with_typed_absence_claim_remaps_to_absence_attested() -> None:
             ),
         ),
     )
-    aligned_answer, aligned_assessment = align_documented_absence_publication(
-        answer, assessment
-    )
+    aligned_answer, aligned_assessment = align_documented_absence_publication(answer, assessment)
     assert aligned_answer.claims[0].claim_type == "absence"
     assert aligned_assessment.parts[0].support is EvidenceSupport.ABSENCE_ATTESTED
-    remapped = recompute_claim_coverage(
-        analysis, aligned_answer, aligned_assessment, {"S1": label}
-    )
+    remapped = recompute_claim_coverage(analysis, aligned_answer, aligned_assessment, {"S1": label})
     assert remapped.proposed_status is AnswerStatus.ABSTAINED
     assert remapped.claims and remapped.claims[0].claim_type == "absence"
     assert check_status_invariants(remapped, analysis, aligned_assessment) == []
@@ -291,9 +287,7 @@ def test_align_does_not_infer_absence_from_fact_wording() -> None:
             ),
         ),
     )
-    aligned_answer, aligned_assessment = align_documented_absence_publication(
-        answer, assessment
-    )
+    aligned_answer, aligned_assessment = align_documented_absence_publication(answer, assessment)
     assert aligned_answer.claims[0].claim_type == "fact"
     assert aligned_assessment.parts[0].support is EvidenceSupport.SUPPORTS
 
@@ -573,9 +567,7 @@ def test_force_pack_recovery_single_part_lookup_gap() -> None:
         )
     )
     assert force_pack_recovery(lookup, gap_assessment, pack_nonempty=True) is True
-    assert skip_conversation_only_recovery(
-        lookup, gap_assessment, pack_nonempty=True
-    ) is False
+    assert skip_conversation_only_recovery(lookup, gap_assessment, pack_nonempty=True) is False
 
     mixed = QueryAnalysis(
         resolved_question="mixed",
@@ -616,9 +608,7 @@ def test_force_pack_recovery_single_part_lookup_gap() -> None:
         need_recovery=True,
     )
     assert force_pack_recovery(mixed, lookups_ok, pack_nonempty=True) is False
-    assert skip_conversation_only_recovery(
-        mixed, lookups_ok, pack_nonempty=True
-    ) is True
+    assert skip_conversation_only_recovery(mixed, lookups_ok, pack_nonempty=True) is True
 
 
 def test_coverage_unanswered_treats_supports_gap_as_uncovered() -> None:
@@ -887,9 +877,7 @@ def test_sibling_supports_catalog_safe_status_abstains() -> None:
     assert covered_part_ids(analysis, sibling_answer, assessment) == ("p1",)
 
     repair_ok = ValidationResult(ok=True, issues=(), grounded=True)
-    gated = _merge_verify_issues(
-        repair_ok, (VerifierIssueCode.UNSUPPORTED_CLAIM.value,)
-    )
+    gated = _merge_verify_issues(repair_ok, (VerifierIssueCode.UNSUPPORTED_CLAIM.value,))
     assert gated.ok is False
     safe = _safe_status(analysis, assessment, labels={"S1": label})
     assert safe.proposed_status is AnswerStatus.ABSTAINED

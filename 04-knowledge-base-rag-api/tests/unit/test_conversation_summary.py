@@ -151,14 +151,12 @@ def test_provenance_rejects_foreign_quote_and_assistant_facts() -> None:
             ),
         ),
     )
-    assert (
-        validate_summary_provenance(
-            assistant_wording,
-            user_messages=[message],
-            previous_covered=0,
-            max_completed_sequence=1,
-        ).ok
-    )
+    assert validate_summary_provenance(
+        assistant_wording,
+        user_messages=[message],
+        previous_covered=0,
+        max_completed_sequence=1,
+    ).ok
 
 
 def test_pack_layers_include_summary_within_budget() -> None:

@@ -408,9 +408,7 @@ def test_sticky_unsummarized_user_pins_survive_long_question_budget() -> None:
     transcript: list[Message] = [early_user, _message("ack early", role=MessageRole.ASSISTANT)]
     for index in range(8):
         transcript.append(_message(f"later user turn {index} with padding {'pad ' * 40}"))
-        transcript.append(
-            _message(f"later assistant turn {index}", role=MessageRole.ASSISTANT)
-        )
+        transcript.append(_message(f"later assistant turn {index}", role=MessageRole.ASSISTANT))
     long_question = (
         "Summarize: planned members, integrations, monthly price, webhook rate, "
         "refund topic touched, nickname, and billing preference. " + ("detail " * 80)
@@ -439,9 +437,7 @@ def test_sticky_trim_note_only_when_sticky_pins_are_cut() -> None:
     transcript: list[Message] = [early_user, _message("ack early", role=MessageRole.ASSISTANT)]
     for index in range(10):
         transcript.append(_message(f"later user turn {index} with padding {'pad ' * 50}"))
-        transcript.append(
-            _message(f"later assistant turn {index}", role=MessageRole.ASSISTANT)
-        )
+        transcript.append(_message(f"later assistant turn {index}", role=MessageRole.ASSISTANT))
     packed = pack_recent_memory(
         transcript,
         tokenizer=tok,

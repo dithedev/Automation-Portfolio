@@ -381,13 +381,9 @@ def candidate_is_publishable(
             }
         )
 
-    structured, assessment = align_documented_absence_publication(
-        structured, assessment
-    )
+    structured, assessment = align_documented_absence_publication(structured, assessment)
     structured = coerce_claims_for_absence_attested(structured, assessment)
-    structured = apply_hypothesis_coverage(
-        analysis, structured, assessment, labels
-    )
+    structured = apply_hypothesis_coverage(analysis, structured, assessment, labels)
     labels = project_assessment_support(labels, assessment)
 
     validation = validate_structured_answer(

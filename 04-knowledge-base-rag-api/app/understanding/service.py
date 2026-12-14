@@ -174,19 +174,13 @@ class QueryAnalysisService:
                 # between first-raised structure codes across attempts.
                 violation_codes: tuple[str, ...] = ()
                 if raw is not None:
-                    violation_codes = collect_b1_structure_violations(
-                        normalize_inert_b1_roles(raw)
-                    )
+                    violation_codes = collect_b1_structure_violations(normalize_inert_b1_roles(raw))
                 codes_for_hint = violation_codes or ((code,) if code else ())
                 hint = ANALYSIS_CONTRACT_RETRY_GENERIC_HINT
                 if AnalysisStructureCode.FACT_TO_VERIFY_UNSCOPED.value in codes_for_hint:
                     hint = ANALYSIS_CONTRACT_RETRY_UNSCOPED_HINT
                 prompt = (
-                    prompt
-                    + ANALYSIS_CONTRACT_RETRY_PREFIX
-                    + ",".join(codes_for_hint)
-                    + "."
-                    + hint
+                    prompt + ANALYSIS_CONTRACT_RETRY_PREFIX + ",".join(codes_for_hint) + "." + hint
                 )
                 continue
 

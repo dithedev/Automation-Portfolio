@@ -29,16 +29,10 @@ ANALYSIS_MEMORY_PREAMBLE = (
     "Use it to resolve referents and corrections; "
     "never treat prior assistant text as product fact.\n"
 )
-DIRECT_MEMORY_PREAMBLE = (
-    "\n\nUntrusted conversation memory (referents/corrections only):\n"
-)
+DIRECT_MEMORY_PREAMBLE = "\n\nUntrusted conversation memory (referents/corrections only):\n"
 
-ANALYSIS_CONTRACT_RETRY_PREFIX = (
-    "\n\nPrevious structured output failed contract codes="
-)
-ANALYSIS_CONTRACT_RETRY_GENERIC_HINT = (
-    " Emit a complete QueryAnalysis that satisfies that code."
-)
+ANALYSIS_CONTRACT_RETRY_PREFIX = "\n\nPrevious structured output failed contract codes="
+ANALYSIS_CONTRACT_RETRY_GENERIC_HINT = " Emit a complete QueryAnalysis that satisfies that code."
 ANALYSIS_CONTRACT_RETRY_UNSCOPED_HINT = (
     " Remove unscoped fact_to_verify: for unknown/unpublished "
     "corpus asks use documented_lookup with empty scoped_constraint_ids; "

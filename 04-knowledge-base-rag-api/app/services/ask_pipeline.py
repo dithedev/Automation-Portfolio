@@ -1194,9 +1194,7 @@ async def ask(
                                             exc, stage=FailureStage.VERIFIER
                                         )
                                         verify_span.fail(failure.info.reason)
-                                        v_attempts = _append_verifier_budget_notes(
-                                            notes, verifier
-                                        )
+                                        v_attempts = _append_verifier_budget_notes(notes, verifier)
                                         llm_calls += v_attempts
                                         verify_span.set_llm_delta(v_attempts)
                                         unanswered = tuple(part.part_id for part in analysis.parts)
@@ -1347,9 +1345,7 @@ async def ask(
                                             )
                                             # Semantic verifier failures must not salvage:
                                             # structurally valid sibling claims stay unsupported.
-                                            if _validation_has_semantic_verifier_issues(
-                                                validation
-                                            ):
+                                            if _validation_has_semantic_verifier_issues(validation):
                                                 salvaged = None
                                             else:
                                                 salvaged = _salvage_valid_claims(
@@ -1525,8 +1521,7 @@ async def ask(
                         # absence when the failure is structural.
                         note = (
                             "analysis_empty_parts_abstain"
-                            if structure_code
-                            == AnalysisStructureCode.EMPTY_PARTS_INVALID.value
+                            if structure_code == AnalysisStructureCode.EMPTY_PARTS_INVALID.value
                             else f"analysis_structure_abstain:{structure_code}"
                         )
                         structured = StructuredAnswer(
@@ -1765,9 +1760,7 @@ async def ask(
                         # - any documented_lookup lacks effective covering support
                         #   (incl. single-part; sibling crowding or SUPPORTS+gap).
                         pack_nonempty = bool(retrieval.packed.items)
-                        lookup_gaps = list(
-                            documented_lookup_gaps(analysis, assessment)
-                        )
+                        lookup_gaps = list(documented_lookup_gaps(analysis, assessment))
                         zero_covering = bool(assessment.parts) and not any(
                             effectively_covering(part) for part in assessment.parts
                         )
@@ -2000,9 +1993,7 @@ async def ask(
                                     llm_calls += answering.answer_attempts or 1
                                     answer_span.set_llm_delta(answering.answer_attempts or 1)
                                     if answering.answer_budget_recovery:
-                                        notes.append(
-                                            "answer_budget_recovery:max_output_tokens"
-                                        )
+                                        notes.append("answer_budget_recovery:max_output_tokens")
                                     if answering.answer_schema_recovery:
                                         notes.append("answer_schema_recovery")
                                 except (StructuredFailure, IndexValidationError) as exc:
@@ -2051,10 +2042,8 @@ async def ask(
                                     return answer.model_copy(update={"claims": stripped})
 
                                 structured = _apply_b1_strip(structured)
-                                structured, assessment = (
-                                    align_documented_absence_publication(
-                                        structured, assessment
-                                    )
+                                structured, assessment = align_documented_absence_publication(
+                                    structured, assessment
                                 )
                                 structured = coerce_claims_for_absence_attested(
                                     structured, assessment
@@ -2117,14 +2106,10 @@ async def ask(
                                             stage=FailureStage.VERIFIER,
                                         )
                                         verify_span.fail(failure.info.reason)
-                                        v_attempts = _append_verifier_budget_notes(
-                                            notes, verifier
-                                        )
+                                        v_attempts = _append_verifier_budget_notes(notes, verifier)
                                         llm_calls += v_attempts
                                         verify_span.set_llm_delta(v_attempts)
-                                        unanswered = tuple(
-                                            part.part_id for part in analysis.parts
-                                        )
+                                        unanswered = tuple(part.part_id for part in analysis.parts)
                                         published = _soft_error_answer(
                                             failure=failure,
                                             causing_exc=exc,
@@ -2275,9 +2260,7 @@ async def ask(
                                                 f"validation:{issue.code}"
                                                 for issue in validation.issues
                                             )
-                                            if _validation_has_semantic_verifier_issues(
-                                                validation
-                                            ):
+                                            if _validation_has_semantic_verifier_issues(validation):
                                                 salvaged = None
                                             else:
                                                 salvaged = _salvage_valid_claims(

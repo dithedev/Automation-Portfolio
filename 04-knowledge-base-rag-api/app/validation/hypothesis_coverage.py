@@ -189,17 +189,12 @@ def _absence_attested_covering(
         part
         for part in assessment.parts
         if part.part_id not in set(unanswered)
-        and part.support
-        in {EvidenceSupport.SUPPORTS, EvidenceSupport.ABSENCE_ATTESTED}
+        and part.support in {EvidenceSupport.SUPPORTS, EvidenceSupport.ABSENCE_ATTESTED}
     ]
-    if not covered or not all(
-        part.support is EvidenceSupport.ABSENCE_ATTESTED for part in covered
-    ):
+    if not covered or not all(part.support is EvidenceSupport.ABSENCE_ATTESTED for part in covered):
         return False
     return not any(
-        _claim_has_effective_supports(
-            claim, support_by_part=support_by_part, labels=labels
-        )
+        _claim_has_effective_supports(claim, support_by_part=support_by_part, labels=labels)
         for claim in claims
     )
 
@@ -267,9 +262,7 @@ def align_documented_absence_publication(
     assessment_changed = False
     for part in assessment.parts:
         if part.part_id in absence_part_ids and part.support is EvidenceSupport.SUPPORTS:
-            parts.append(
-                part.model_copy(update={"support": EvidenceSupport.ABSENCE_ATTESTED})
-            )
+            parts.append(part.model_copy(update={"support": EvidenceSupport.ABSENCE_ATTESTED}))
             assessment_changed = True
         else:
             parts.append(part)

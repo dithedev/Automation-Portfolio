@@ -25,9 +25,7 @@ def knowledge_lookup_parts(parts: Sequence[QueryPart]) -> tuple[QueryPart, ...]:
     ``verify_premise`` conversation recalls bind to history H-labels and must not
     displace documented_lookup evidence in the pack.
     """
-    return tuple(
-        part for part in parts if part.answer_mode is PartAnswerMode.DOCUMENTED_LOOKUP
-    )
+    return tuple(part for part in parts if part.answer_mode is PartAnswerMode.DOCUMENTED_LOOKUP)
 
 
 def collect_dense_texts(parts: Sequence[QueryPart]) -> tuple[str, ...]:

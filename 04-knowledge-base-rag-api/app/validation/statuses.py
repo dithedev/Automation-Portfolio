@@ -131,8 +131,7 @@ def resolve_business_status(
         part
         for part in assessment.parts
         if part.part_id not in set(unanswered)
-        and part.support
-        in {EvidenceSupport.SUPPORTS, EvidenceSupport.ABSENCE_ATTESTED}
+        and part.support in {EvidenceSupport.SUPPORTS, EvidenceSupport.ABSENCE_ATTESTED}
     ]
     if covered and all(part.support is EvidenceSupport.ABSENCE_ATTESTED for part in covered):
         return AnswerStatus.ABSTAINED

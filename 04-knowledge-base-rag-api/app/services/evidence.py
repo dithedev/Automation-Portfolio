@@ -265,9 +265,7 @@ def validate_assessment_ids(
     changed = False
     for part in assessment.parts:
         selected = tuple(
-            evidence_id
-            for evidence_id in part.selected_evidence_ids
-            if evidence_id in allowed_ids
+            evidence_id for evidence_id in part.selected_evidence_ids if evidence_id in allowed_ids
         )
         if selected != part.selected_evidence_ids:
             changed = True
@@ -281,11 +279,7 @@ def validate_assessment_ids(
         if tuple(groups) != part.conflict_groups:
             changed = True
         support = part.support
-        if (
-            not selected
-            and support
-            in {EvidenceSupport.SUPPORTS, EvidenceSupport.CONFLICTING}
-        ):
+        if not selected and support in {EvidenceSupport.SUPPORTS, EvidenceSupport.CONFLICTING}:
             support = EvidenceSupport.IRRELEVANT
             changed = True
         if (

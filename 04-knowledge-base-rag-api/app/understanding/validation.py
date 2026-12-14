@@ -43,9 +43,7 @@ def is_b1_active(analysis: QueryAnalysis) -> bool:
     Model-assigned ``usage_role=fact_to_verify`` without ``kind=hypothesis`` is
     inert and must not enable the strict B1 structure gate.
     """
-    return any(
-        constraint.kind is ConstraintKind.HYPOTHESIS for constraint in analysis.constraints
-    )
+    return any(constraint.kind is ConstraintKind.HYPOTHESIS for constraint in analysis.constraints)
 
 
 def normalize_inert_b1_roles(analysis: QueryAnalysis) -> QueryAnalysis:

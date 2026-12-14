@@ -132,9 +132,7 @@ def retain_prior_assertion_slots(
     if previous is None:
         return candidate
     by_id = {message.id: message for message in user_messages}
-    current_by_scope = {
-        slot.scope_key: slot for slot in _slots(candidate) if slot.scope_key
-    }
+    current_by_scope = {slot.scope_key: slot for slot in _slots(candidate) if slot.scope_key}
     current_keys = {(slot.scope_key or slot.quote, slot.message_id) for slot in _slots(candidate)}
 
     add_entities: list[ProvenancedSlot] = []
