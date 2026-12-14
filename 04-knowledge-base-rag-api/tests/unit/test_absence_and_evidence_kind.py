@@ -928,10 +928,13 @@ async def test_post_repair_verify_gate_rejects_unsupported_sibling() -> None:
     from app.validation.pipeline import ValidationResult
 
     class _UnsupportedVerify:
+        """Verifier stub that always reports an unsupported sibling claim."""
+
         verifier_attempts = 1
         verifier_budget_recovery = False
 
         async def verify(self, *args, **kwargs):  # type: ignore[no-untyped-def]
+            """Return one unsupported_claim issue for the repaired sibling."""
             return VerifierResult(
                 issues=(
                     VerifierIssue(

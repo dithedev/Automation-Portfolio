@@ -24,6 +24,8 @@ def test_resolve_debug_trace_dir_empty_in_public_mode(
     monkeypatch.setenv("DEBUG_TRACE_DIR", "tmp/qa-traces")
 
     class _Public:
+        """Minimal settings stub for public_mode debug-trace resolution."""
+
         public_mode = True
         debug_trace_dir = ""
 

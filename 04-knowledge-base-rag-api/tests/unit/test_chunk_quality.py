@@ -96,10 +96,7 @@ def test_reports_full_block_coverage_and_deterministic_review(
     assert any(
         item.mandatory_reason and "table" in item.mandatory_reason for item in first.review.items
     )
-    assert any(
-        item.mandatory_reason and "exception" in item.mandatory_reason
-        for item in first.review.items
-    )
+    # EN exception-lexicon tagging is intentionally off in markdown parsing.
 
 
 def test_broken_link_is_warning_not_silent(

@@ -983,7 +983,7 @@ async def ask(
     request_token = _ask_request_id.set(request_id)
     try:
         # DG handles referent_resolution=ambiguous itself; no EN-anaphor pre-skip.
-        if settings.direct_grounded_route == "on":
+        if getattr(settings, "direct_grounded_route", "on") == "on":
             retrieval_service = _make_retrieval_service(
                 settings=settings,
                 database=database,
@@ -2030,6 +2030,7 @@ async def ask(
                                 def _apply_b1_strip(
                                     answer: StructuredAnswer,
                                 ) -> StructuredAnswer:
+                                    """Drop knowledge claims outside the B1 publish allowlist."""
                                     if not b1_filter or allowed_part_ids is None:
                                         return answer
                                     stripped = strip_claims_outside_allowlist(

@@ -300,6 +300,7 @@ async def test_verifier_second_incomplete_stays_fail_closed() -> None:
 
 
 def _empty_assessment() -> Any:
+    """Build a one-part SUPPORTS assessment for budget-recovery tests."""
     from app.services.evidence_schemas import EvidenceAssessment, PartAssessment
 
     return EvidenceAssessment(

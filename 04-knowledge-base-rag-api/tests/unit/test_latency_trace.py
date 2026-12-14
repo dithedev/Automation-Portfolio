@@ -321,6 +321,7 @@ def _stub_settings() -> object:
         analysis_max_output_tokens=128,
         openai_api_key=SimpleNamespace(get_secret_value=lambda: "x"),
         openai_timeout_seconds=1.0,
+        direct_grounded_route="off",
     )
 
 

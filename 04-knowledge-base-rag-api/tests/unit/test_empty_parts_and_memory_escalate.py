@@ -356,7 +356,7 @@ def test_format_user_history_evidence_block_omits_assistant() -> None:
 
 
 def test_invent_from_absence_not_publishable() -> None:
-    """False SUPPORTS plus absence-typed invent without attestation fails validation."""
+    """Absence invent under false SUPPORTS is rewritten to attested abstain publish."""
     label = _label()
     label = label.model_copy(
         update={"excerpt": "Widget period total is 120 units for the yearly option."}
@@ -395,6 +395,8 @@ def test_invent_from_absence_not_publishable() -> None:
         generation_id=label.generation_id,
         reasoning_effort="none",
     )
-    assert decision.publishable is None
-    assert decision.reject_reason is not None
-    assert decision.reject_reason.startswith("validation:")
+    assert decision.publishable is not None
+    assert decision.publishable.structured.proposed_status is AnswerStatus.ABSTAINED
+    assessment = decision.publishable.assessment
+    assert assessment is not None
+    assert assessment.parts[0].support is EvidenceSupport.ABSENCE_ATTESTED

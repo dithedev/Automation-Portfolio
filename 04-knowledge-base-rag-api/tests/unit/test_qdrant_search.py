@@ -156,7 +156,10 @@ async def test_search_sparse_reraises_real_failures() -> None:
     from app.indexing.errors import IndexValidationError
 
     class BoomClient(SearchFakeClient):
+        """Search client that fails sparse queries with a transport error."""
+
         async def query_points(self, collection_name: str, **kwargs: Any) -> Any:
+            """Raise a non-empty sparse search failure."""
             raise RuntimeError("qdrant sparse vector index unavailable")
 
     repository = QdrantIndexRepository(BoomClient())  # type: ignore[arg-type]

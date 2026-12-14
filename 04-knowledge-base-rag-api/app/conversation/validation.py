@@ -140,6 +140,7 @@ def retain_prior_assertion_slots(
     add_topics: list[ProvenancedSlot] = []
 
     def _consider(slot: ProvenancedSlot, bucket: list[ProvenancedSlot]) -> None:
+        """Queue a prior slot when it still applies and is not superseded."""
         if slot.polarity not in {SlotPolarity.ASSERTION, SlotPolarity.CORRECTION}:
             return
         if slot.message_id not in by_id:
