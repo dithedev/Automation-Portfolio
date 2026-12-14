@@ -11,6 +11,7 @@ from app.services.evidence_schemas import (
     EvidenceAssessment,
     EvidenceLabel,
     EvidenceSupport,
+    PartAssessment,
 )
 from app.understanding.schemas import QueryAnalysis
 from app.validation.derivation_permission import B1PublicationPlan
@@ -258,7 +259,7 @@ def align_documented_absence_publication(
     if not absence_part_ids:
         return answer, assessment
 
-    parts: list = []
+    parts: list[PartAssessment] = []
     assessment_changed = False
     for part in assessment.parts:
         if part.part_id in absence_part_ids and part.support is EvidenceSupport.SUPPORTS:

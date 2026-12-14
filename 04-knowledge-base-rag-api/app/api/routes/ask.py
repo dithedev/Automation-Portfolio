@@ -181,7 +181,7 @@ async def post_ask(
             if remaining <= 0:
                 raise DeadlineExceededError(ERROR_DEADLINE_EXHAUSTED)
 
-            async def _run() -> tuple[AskResponse, str | None, str | None]:
+            async def _run() -> tuple[AskResponse, str | None, str | None, TokenUsage]:
                 """Execute session or standalone ask; return internal failure codes separately."""
                 if body.session_id is not None:
                     token = request.headers.get("x-session-token")
