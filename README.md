@@ -71,7 +71,7 @@ This collection is designed to support applications for roles such as:
 - n8n Automation Developer;
 - AI Automation Specialist;
 - Workflow Automation Engineer;
-- Junior AI Integration / Backend Developer.
+- AI Integration / Backend Developer.
 
 ## Status
 
